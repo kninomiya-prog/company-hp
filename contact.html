@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ▼ 会社名を変更してください -->
+  <title>お問い合わせ | 株式会社サンプル</title>
+  <meta name="description" content="株式会社サンプルへのお問い合わせはこちらのフォームからどうぞ。">
+  <!-- ▲ -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== ヘッダー ===== -->
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="header__logo">株式会社サンプル</a>
+    <nav>
+      <ul class="nav__list">
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="about.html">会社紹介</a></li>
+        <li><a href="blog.html">お知らせ</a></li>
+        <li><a href="contact.html" class="active">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== ページヘッダー ===== -->
+<div class="page-hero">
+  <div class="container">
+    <h1 class="page-hero__title">お問い合わせ</h1>
+    <p class="page-hero__sub">Contact Us</p>
+  </div>
+</div>
+
+<!-- ===== フォームセクション ===== -->
+<section class="section">
+  <div class="container">
+    <p style="text-align:center; margin-bottom:56px; color:var(--color-text-light); line-height:1.9;">
+      ご質問・ご相談・資料請求など、お気軽にお問い合わせください。<br>
+      担当者より2営業日以内にご返信いたします。<br>
+      <span style="font-size:0.85rem;">※ <span style="color:#e53935; font-weight:700;">＊</span> は必須項目です。</span>
+    </p>
+
+    <div class="contact__layout">
+
+      <!-- お問い合わせフォーム -->
+      <div>
+        <!--
+          ▼ フォームの送信先を設定してください
+          action属性をサーバーサイドのURLまたはFormspree等に変更してください
+          例: action="https://formspree.io/f/xxxxxxxx"
+        -->
+        <form action="#" method="POST">
+          <div class="form-group">
+            <label class="form-label" for="name">
+              お名前 <span class="required">必須</span>
+            </label>
+            <input
+              class="form-input"
+              type="text"
+              id="name"
+              name="name"
+              placeholder="例: 山田 太郎"
+              required
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="company">
+              会社名・組織名 <span class="optional">任意</span>
+            </label>
+            <input
+              class="form-input"
+              type="text"
+              id="company"
+              name="company"
+              placeholder="例: 株式会社〇〇"
+              autocomplete="organization"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">
+              メールアドレス <span class="required">必須</span>
+            </label>
+            <input
+              class="form-input"
+              type="email"
+              id="email"
+              name="email"
+              placeholder="例: taro@sample.co.jp"
+              required
+              autocomplete="email"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="tel">
+              電話番号 <span class="optional">任意</span>
+            </label>
+            <input
+              class="form-input"
+              type="tel"
+              id="tel"
+              name="tel"
+              placeholder="例: 03-0000-0000"
+              autocomplete="tel"
+            >
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="category">
+              お問い合わせ種別 <span class="required">必須</span>
+            </label>
+            <select class="form-select" id="category" name="category" required>
+              <option value="" disabled selected>選択してください</option>
+              <option value="service">サービス・製品について</option>
+              <option value="quote">お見積もり・資料請求</option>
+              <option value="support">技術的なサポート</option>
+              <option value="partnership">業務提携・パートナーシップ</option>
+              <option value="recruit">採用について</option>
+              <option value="other">その他</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">
+              お問い合わせ内容 <span class="required">必須</span>
+            </label>
+            <textarea
+              class="form-textarea"
+              id="message"
+              name="message"
+              placeholder="お問い合わせの内容をできるだけ詳しくご記入ください。"
+              required
+            ></textarea>
+          </div>
+
+          <!-- プライバシーポリシー同意 -->
+          <div style="margin-bottom:28px; padding:20px; background:var(--color-bg-gray); border-radius:6px;">
+            <label style="display:flex; align-items:flex-start; gap:12px; cursor:pointer;">
+              <input
+                type="checkbox"
+                name="agree"
+                id="agree"
+                required
+                style="margin-top:3px; width:16px; height:16px; cursor:pointer; accent-color:var(--color-primary);"
+              >
+              <span style="font-size:0.875rem; line-height:1.7; color:var(--color-text-light);">
+                <!-- ▼ プライバシーポリシーページへのリンクを設定してください -->
+                <a href="#" style="color:var(--color-primary); text-decoration:underline;">プライバシーポリシー</a>に同意の上、送信してください。<br>
+                <span style="font-size:0.8rem; color:var(--color-text-light);">ご入力いただいた個人情報は、お問い合わせへの回答のみに使用いたします。</span>
+                <!-- ▲ -->
+              </span>
+            </label>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn--primary" style="min-width:240px; font-size:1rem;">
+              送信する
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- お問い合わせ情報 -->
+      <aside>
+        <div class="contact-info__card">
+          <h3 class="contact-info__title">お電話でのお問い合わせ</h3>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">📞</span>
+            <div>
+              <!-- ▼ 電話番号を変更してください -->
+              <p class="contact-info__label">TEL</p>
+              <p class="contact-info__value">03-0000-0000</p>
+              <!-- ▲ -->
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">🕐</span>
+            <div>
+              <p class="contact-info__label">受付時間</p>
+              <p class="contact-info__value">平日 9:00〜18:00</p>
+            </div>
+          </div>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">✉️</span>
+            <div>
+              <!-- ▼ メールアドレスを変更してください -->
+              <p class="contact-info__label">Email</p>
+              <p class="contact-info__value">info@sample.co.jp</p>
+              <!-- ▲ -->
+            </div>
+          </div>
+
+          <hr style="border:none; border-top:1px solid var(--color-border); margin:20px 0;">
+
+          <h3 class="contact-info__title" style="margin-top:0;">所在地</h3>
+
+          <div class="contact-info__item">
+            <span class="contact-info__icon">📍</span>
+            <div>
+              <!-- ▼ 住所を変更してください -->
+              <p class="contact-info__label">住所</p>
+              <address class="contact-info__value" style="font-style:normal; line-height:1.7;">
+                〒100-0001<br>
+                東京都千代田区○○1-2-3<br>
+                サンプルビル5F
+              </address>
+              <!-- ▲ -->
+            </div>
+          </div>
+
+          <!-- 地図プレースホルダー（Google Maps埋め込みに置き換えてください） -->
+          <div class="map-placeholder">
+            <span style="font-size:1.5rem;">🗺️</span>
+            <span>ここにGoogle Mapsを埋め込んでください</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== フッター ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <p class="footer__brand">株式会社サンプル</p>
+        <p class="footer__desc">
+          お客様のビジネスを支える<br>
+          専門的なソリューションを提供します。
+        </p>
+      </div>
+      <div>
+        <p class="footer__heading">サイトマップ</p>
+        <ul class="footer__links">
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="about.html">会社紹介</a></li>
+          <li><a href="blog.html">お知らせ・ブログ</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__heading">お問い合わせ先</p>
+        <address class="footer__address">
+          〒100-0001<br>
+          東京都千代田区○○1-2-3<br>
+          サンプルビル5F<br><br>
+          TEL: 03-0000-0000<br>
+          営業時間: 平日 9:00〜18:00
+        </address>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; 2026 株式会社サンプル All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
